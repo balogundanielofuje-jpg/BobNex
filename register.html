@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Register - BobNex CBT Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--primary:#6C3CE1;--pl:#8B5CF6;--secondary:#F59E0B;--accent:#10B981;--danger:#EF4444;--info:#3B82F6;--bg:#FFF;--bg2:#F8FAFC;--card:#FFF;--text:#0F172A;--t2:#64748B;--muted:#94A3B8;--border:#E2E8F0;--sh:0 4px 20px rgba(108,60,225,.1);--shx:0 20px 50px rgba(108,60,225,.15);--r:14px;--rs:8px;--rf:50px;--grad:linear-gradient(135deg,#6C3CE1,#8B5CF6,#A78BFA);--gw:linear-gradient(135deg,#F59E0B,#F97316);--gc:linear-gradient(135deg,#10B981,#06B6D4);--gd:linear-gradient(135deg,#EF4444,#F97316);--tr:all .3s cubic-bezier(.4,0,.2,1);--trB:all .4s cubic-bezier(.68,-.55,.265,1.55);}
+        [data-theme="dark"]{--bg:#0F0F1A;--bg2:#1A1A2E;--card:#1E1E32;--text:#F1F5F9;--t2:#94A3B8;--muted:#64748B;--border:#2D2D44;--sh:0 4px 20px rgba(0,0,0,.3);}
+        *{margin:0;padding:0;box-sizing:border-box;}html{font-size:16px;}body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;min-height:100dvh;overflow-x:hidden;-webkit-tap-highlight-color:transparent;line-height:1.5;}
+        ::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--bg2);}::-webkit-scrollbar-thumb{background:var(--primary);border-radius:2px;}
+        @keyframes spin{to{transform:rotate(360deg)}}@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}@keyframes fadeIn{from{opacity:0}to{opacity:1}}@keyframes popIn{0%{opacity:0;transform:scale(.7)}70%{transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}@keyframes slideR{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:translateX(0)}}@keyframes modIn{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+
+        .loader{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .6s;}.loader.hidden{opacity:0;pointer-events:none;}.loader-ring{width:44px;height:44px;border:3px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:spin .8s linear infinite;}.loader-brand{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:22px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+        .toast-stack{position:fixed;top:16px;right:12px;z-index:7000;display:flex;flex-direction:column;gap:6px;max-width:calc(100vw - 24px);}.toast{background:var(--card);border:1px solid var(--border);border-radius:var(--rs);padding:10px 14px;display:flex;align-items:center;gap:8px;box-shadow:var(--sh);animation:slideR .35s;max-width:300px;transition:var(--tr);}.toast:hover{transform:translateX(-3px);}.ti{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;}.toast-success .ti{background:rgba(16,185,129,.12);color:var(--accent);}.toast-error .ti{background:rgba(239,68,68,.12);color:var(--danger);}.toast-info .ti{background:rgba(59,130,246,.12);color:var(--info);}.toast-warn .ti{background:rgba(245,158,11,.12);color:var(--secondary);}.toast .tt{font-weight:700;font-size:11px;}.toast .tm{font-size:9px;color:var(--t2);}
+
+        .navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--border);}
+        [data-theme="dark"] .navbar{background:rgba(15,15,26,.95);}
+        .nav-container{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;}
+        .logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:22px;color:var(--text);transition:var(--tr);}.logo:hover{transform:scale(1.03);}.logo-icon{width:36px;height:36px;background:var(--grad);border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;transition:var(--trB);}.logo:hover .logo-icon{transform:rotate(12deg);}
+        .nav-right{display:flex;align-items:center;gap:8px;}
+        .tb{width:36px;height:36px;border-radius:8px;border:1px solid var(--border);background:var(--bg2);color:var(--text);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:var(--tr);}.tb:hover{border-color:var(--primary);color:var(--primary);transform:scale(1.06);}
+        .btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 16px;border-radius:var(--rf);font-weight:700;font-size:11px;text-decoration:none;transition:var(--tr);cursor:pointer;border:none;font-family:'Inter',sans-serif;white-space:nowrap;position:relative;overflow:hidden;}
+        .btn::after{content:'';position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.3) 10%,transparent 10%);transform:scale(0);opacity:0;transition:transform .5s,opacity .5s;}.btn:active::after{transform:scale(10);opacity:0;transition:0s;}
+        .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);}.btn-ghost:hover{border-color:var(--primary);color:var(--primary);}
+        .btn-primary{background:var(--grad);color:#fff;box-shadow:0 3px 10px rgba(108,60,225,.3);}.btn-primary:hover:not(:disabled){transform:translateY(-1px);}.btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+        .btn-success{background:var(--gc);color:#fff;}.btn-warm{background:var(--gw);color:#fff;}
+        .btn .spin{width:12px;height:12px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none;}.btn.loading .spin{display:block;}.btn.loading .bl{display:none;}
+
+        .register-page{min-height:100vh;display:flex;padding-top:60px;}
+
+        .reg-left{flex:0 0 380px;background:var(--grad);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:40px 36px;}
+        .reg-left::before{content:'';position:absolute;top:-50px;right:-50px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.07);animation:float 6s infinite;}
+        .reg-left::after{content:'';position:absolute;bottom:-40px;left:-30px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.05);}
+        .left-content{position:relative;z-index:1;}.left-title{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:800;color:#fff;margin-bottom:10px;line-height:1.2;}.left-desc{color:rgba(255,255,255,.85);font-size:13px;line-height:1.7;margin-bottom:30px;}
+        .left-features{display:flex;flex-direction:column;gap:14px;}.left-feat{display:flex;align-items:center;gap:12px;}.left-feat-icon{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;flex-shrink:0;}.left-feat h4{color:#fff;font-weight:700;font-size:12px;margin-bottom:1px;}.left-feat p{color:rgba(255,255,255,.7);font-size:10px;}
+
+        .reg-right{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:28px 18px;overflow-y:auto;}
+        .reg-form-wrap{width:100%;max-width:500px;}
+
+        .form-header{margin-bottom:24px;}.form-header h2{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:6px;}.form-header h2 i{color:var(--primary);}.form-header p{color:var(--t2);font-size:12px;}.form-header p a{color:var(--primary);text-decoration:none;font-weight:600;}
+
+        .steps{display:flex;align-items:center;gap:5px;margin-bottom:24px;}.step-dot{display:flex;align-items:center;gap:4px;}.step-circle{width:28px;height:28px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:var(--muted);transition:var(--tr);flex-shrink:0;}.step-dot.active .step-circle{background:var(--grad);border-color:var(--primary);color:#fff;}.step-dot.done .step-circle{background:var(--accent);border-color:var(--accent);color:#fff;}.step-line{flex:1;height:2px;background:var(--border);min-width:14px;transition:var(--tr);}.step-line.done{background:var(--accent);}
+
+        .form-step{display:none;animation:fadeUp .3s;}.form-step.active{display:block;}
+        .step-title{font-size:15px;font-weight:700;margin-bottom:3px;display:flex;align-items:center;gap:5px;}.step-title i{color:var(--primary);}.step-desc{font-size:11px;color:var(--t2);margin-bottom:18px;}
+
+        .fg{margin-bottom:12px;}.fl{display:flex;align-items:center;gap:3px;font-weight:600;font-size:10px;margin-bottom:4px;}.fl i{color:var(--primary);font-size:10px;}.fl .req{color:var(--danger);}.fl .opt{color:var(--muted);font-weight:400;font-size:9px;}
+        .input-wrap{position:relative;}.input-wrap .ii{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:12px;pointer-events:none;transition:var(--tr);z-index:1;}.input-wrap .fi:focus~.ii{color:var(--primary);}
+        .fi,.fs{width:100%;padding:9px 11px 9px 34px;border:2px solid var(--border);border-radius:var(--rs);background:var(--bg);color:var(--text);font-size:12px;font-family:'Inter',sans-serif;transition:var(--tr);outline:none;}.fi:focus,.fs:focus{border-color:var(--primary);box-shadow:0 0 0 2px rgba(108,60,225,.06);}.fs{appearance:none;cursor:pointer;}
+        .fr{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+        .eye-btn{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--muted);cursor:pointer;font-size:12px;z-index:1;transition:var(--tr);}.eye-btn:hover{color:var(--primary);}
+        .ferr{font-size:9px;color:var(--danger);margin-top:3px;display:none;align-items:center;gap:2px;}.ferr.show{display:flex;}
+
+        .strength-bars{display:flex;gap:2px;margin-top:4px;}.sbar{flex:1;height:3px;background:var(--border);border-radius:2px;transition:var(--tr);}.sbar.w{background:var(--danger);}.sbar.m{background:var(--secondary);}.sbar.s{background:var(--accent);}.strength-text{font-size:8px;font-weight:600;margin-top:2px;}
+
+        .plan-cards{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+        .plan-card{border:2px solid var(--border);border-radius:var(--rs);padding:14px 16px;cursor:pointer;transition:var(--tr);display:flex;align-items:center;gap:12px;}.plan-card:hover{border-color:var(--pl);background:rgba(108,60,225,.02);transform:translateX(2px);}.plan-card.selected{border-color:var(--primary);background:rgba(108,60,225,.04);box-shadow:0 0 0 2px rgba(108,60,225,.1);}
+        .plan-radio{width:18px;height:18px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:var(--tr);}.plan-card.selected .plan-radio{border-color:var(--primary);background:var(--primary);}.plan-card.selected .plan-radio::after{content:'';width:6px;height:6px;border-radius:50%;background:#fff;}
+        .plan-info{flex:1;min-width:0;}.plan-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px;gap:4px;}.plan-name{font-weight:700;font-size:13px;display:flex;align-items:center;gap:5px;}.plan-pop{padding:1px 6px;background:var(--grad);color:#fff;border-radius:var(--rf);font-size:7px;font-weight:700;}.plan-price{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:14px;color:var(--primary);}.plan-desc{font-size:9px;color:var(--t2);margin-bottom:4px;}.plan-feats{display:flex;gap:6px;flex-wrap:wrap;}.plan-feat{display:flex;align-items:center;gap:2px;font-size:8px;color:var(--muted);}.plan-feat i{color:var(--accent);font-size:7px;}
+
+        .level-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:6px;}.level-opt{border:2px solid var(--border);border-radius:var(--rs);padding:10px 12px;cursor:pointer;transition:var(--tr);display:flex;align-items:center;gap:8px;}.level-opt:hover{border-color:var(--pl);}.level-opt.selected{border-color:var(--primary);background:rgba(108,60,225,.05);}.level-opt.disabled{opacity:.3;cursor:not-allowed;pointer-events:none;}.level-check{width:16px;height:16px;border-radius:4px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:8px;color:transparent;transition:var(--tr);}.level-opt.selected .level-check{border-color:var(--primary);background:var(--primary);color:#fff;}.level-icon{font-size:16px;color:var(--primary);}.level-name{font-weight:600;font-size:11px;}
+        .sel-count{font-size:10px;color:var(--t2);font-weight:600;margin-bottom:8px;}.sel-count span{color:var(--primary);}
+
+        .terms-row{display:flex;align-items:flex-start;gap:8px;margin-top:12px;margin-bottom:4px;cursor:pointer;}.terms-box{width:16px;height:16px;border-radius:4px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:8px;color:transparent;transition:var(--tr);margin-top:1px;}.terms-box.checked{border-color:var(--primary);background:var(--primary);color:#fff;}.terms-text{font-size:10px;color:var(--t2);line-height:1.4;}.terms-text a{color:var(--primary);text-decoration:none;font-weight:600;}
+
+        .form-actions{display:flex;gap:8px;margin-top:18px;}.form-actions .btn{flex:1;padding:10px;font-size:11px;}
+
+        .pay-section{display:none;animation:fadeUp .4s;}.pay-section.active{display:block;}
+        .pay-summary{display:flex;align-items:center;justify-content:space-between;padding:12px;background:var(--bg2);border-radius:var(--rs);margin-bottom:12px;}.pay-plan-name{font-weight:700;font-size:14px;}.pay-amount{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:20px;color:var(--primary);}
+        .pay-ref-box{display:flex;align-items:center;gap:8px;padding:10px;background:rgba(108,60,225,.05);border:1px solid rgba(108,60,225,.12);border-radius:var(--rs);margin-bottom:10px;}.pay-ref-code{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:16px;color:var(--primary);letter-spacing:1px;flex:1;}.copy-btn{width:26px;height:26px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:10px;transition:var(--tr);flex-shrink:0;}.copy-btn:hover{color:var(--primary);border-color:var(--primary);}
+        .bank-row{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:11px;}.bank-row:last-child{border-bottom:none;}.bank-lbl{color:var(--t2);display:flex;align-items:center;gap:4px;font-size:10px;}.bank-lbl i{color:var(--primary);}.bank-val{font-weight:700;font-size:10px;display:flex;align-items:center;gap:4px;}
+        .pay-note{display:flex;align-items:flex-start;gap:6px;padding:10px;background:rgba(245,158,11,.05);border:1px solid rgba(245,158,11,.12);border-radius:var(--rs);margin-top:10px;font-size:9px;color:var(--t2);line-height:1.4;}.pay-note i{color:var(--secondary);flex-shrink:0;margin-top:1px;font-size:12px;}
+
+        .pending-banner{display:flex;align-items:center;gap:10px;padding:14px;background:rgba(245,158,11,.07);border:2px solid rgba(245,158,11,.18);border-radius:var(--rs);margin-bottom:14px;animation:fadeUp .4s;}.pending-icon{width:40px;height:40px;border-radius:11px;background:rgba(245,158,11,.12);color:var(--secondary);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;animation:pulse 2s infinite;}.pending-title{font-weight:700;font-size:12px;margin-bottom:1px;color:var(--secondary);}.pending-desc{font-size:10px;color:var(--t2);line-height:1.4;}
+
+        .success-section{display:none;text-align:center;padding:30px 0;animation:fadeUp .5s;}.success-section.active{display:block;}.success-icon{width:64px;height:64px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:28px;animation:popIn .5s;}.success-icon.green{background:rgba(16,185,129,.1);color:var(--accent);}.success-icon.amber{background:rgba(245,158,11,.1);color:var(--secondary);}
+
+        @media(max-width:900px){.reg-left{display:none;}.reg-right{padding:20px 14px;}}
+        @media(max-width:640px){.fr{grid-template-columns:1fr;}.level-grid{grid-template-columns:1fr;}.form-actions{flex-direction:column;}.reg-right{padding:16px 10px;}.form-header h2{font-size:18px;}}
+        @media(max-width:400px){.plan-card{flex-direction:column;align-items:flex-start;gap:6px;}.plan-header{flex-direction:column;gap:2px;}}
+    </style>
+</head>
+<body>
+
+<div class="loader" id="loader"><div class="loader-ring"></div><div class="loader-brand">BobNex</div></div>
+<div class="toast-stack" id="toastStack"></div>
+
+<nav class="navbar"><div class="nav-container"><a href="index.html" class="logo"><div class="logo-icon"><i class="fas fa-brain"></i></div>BobNex</a><div class="nav-right"><button class="tb" id="themeToggle"><i class="fas fa-moon"></i></button><a href="login.html" class="btn btn-ghost"><i class="fas fa-sign-in-alt"></i> Login</a></div></div></nav>
+
+<div class="register-page">
+    <div class="reg-left"><div class="left-content"><h1 class="left-title">Join Thousands Acing Their Exams</h1><p class="left-desc">Create your account and start practising for JAMB, WAEC, NECO, POST-UTME and university exams.</p><div class="left-features"><div class="left-feat"><div class="left-feat-icon"><i class="fas fa-bolt"></i></div><div><h4>Instant Access</h4><p>Start immediately</p></div></div><div class="left-feat"><div class="left-feat-icon"><i class="fas fa-trophy"></i></div><div><h4>Compete & Win</h4><p>Leaderboards & badges</p></div></div><div class="left-feat"><div class="left-feat-icon"><i class="fas fa-shield-alt"></i></div><div><h4>Anti-Cheat</h4><p>Shuffled for real learning</p></div></div><div class="left-feat"><div class="left-feat-icon"><i class="fas fa-chart-line"></i></div><div><h4>Track Progress</h4><p>Performance insights</p></div></div></div></div></div>
+
+    <div class="reg-right"><div class="reg-form-wrap">
+        <div class="form-header"><h2><i class="fas fa-user-plus"></i> Create Account</h2><p>Have an account? <a href="login.html">Sign in</a></p></div>
+
+        <div class="steps"><div class="step-dot active"><div class="step-circle">1</div></div><div class="step-line"></div><div class="step-dot"><div class="step-circle">2</div></div><div class="step-line"></div><div class="step-dot"><div class="step-circle">3</div></div><div class="step-line"></div><div class="step-dot"><div class="step-circle">4</div></div></div>
+
+        <!-- STEP 1 -->
+        <div class="form-step active" id="step1">
+            <div class="step-title"><i class="fas fa-tags"></i> Choose Plan</div>
+            <div class="step-desc">Select your plan. Upgrade anytime later.</div>
+            <div class="plan-cards">
+                <div class="plan-card" data-plan="free" onclick="selectPlan(this)"><div class="plan-radio"></div><div class="plan-info"><div class="plan-header"><div class="plan-name"><i class="fas fa-gift" style="color:var(--accent);"></i> Free</div><div class="plan-price">₦0</div></div><div class="plan-desc">5 questions per 72 hours</div><div class="plan-feats"><span class="plan-feat"><i class="fas fa-check"></i> Basic</span><span class="plan-feat"><i class="fas fa-check"></i> Streaks</span><span class="plan-feat"><i class="fas fa-check"></i> Board</span></div></div></div>
+                <div class="plan-card" data-plan="premium" onclick="selectPlan(this)" style="border-color:var(--pl);"><div class="plan-radio"></div><div class="plan-info"><div class="plan-header"><div class="plan-name"><i class="fas fa-gem" style="color:var(--primary);"></i> Premium <span class="plan-pop">Popular</span></div><div class="plan-price">₦1,500<span style="font-size:9px;color:var(--muted);">/mo</span></div></div><div class="plan-desc">Unlimited, no ads, full features</div><div class="plan-feats"><span class="plan-feat"><i class="fas fa-check"></i> Unlimited</span><span class="plan-feat"><i class="fas fa-check"></i> No ads</span><span class="plan-feat"><i class="fas fa-check"></i> Insights</span></div></div></div>
+                <div class="plan-card" data-plan="premiumplus" onclick="selectPlan(this)"><div class="plan-radio"></div><div class="plan-info"><div class="plan-header"><div class="plan-name"><i class="fas fa-crown" style="color:var(--secondary);"></i> Premium++</div><div class="plan-price">₦3,000<span style="font-size:9px;color:var(--muted);">/3mo</span></div></div><div class="plan-desc">Everything + exclusives, streak freeze</div><div class="plan-feats"><span class="plan-feat"><i class="fas fa-check"></i> All Premium</span><span class="plan-feat"><i class="fas fa-check"></i> Exclusive</span><span class="plan-feat"><i class="fas fa-check"></i> Freeze</span></div></div></div>
+            </div>
+            <div class="ferr" id="planErr"><i class="fas fa-exclamation-circle"></i> Select a plan</div>
+            <div class="form-actions"><a href="index.html" class="btn btn-ghost"><i class="fas fa-arrow-left"></i> <span class="bl">Back</span></a><button class="btn btn-primary" onclick="nextStep(1)"><span class="bl">Continue</span> <i class="fas fa-arrow-right"></i></button></div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="form-step" id="step2">
+            <div class="step-title"><i class="fas fa-user"></i> Personal Info</div>
+            <div class="step-desc">Tell us about yourself.</div>
+            <div class="fg"><label class="fl"><i class="fas fa-user"></i> Full Name <span class="req">*</span></label><div class="input-wrap"><input class="fi" id="fullName" placeholder="Full name" autocomplete="name"><i class="fas fa-user ii"></i></div><div class="ferr" id="nameErr"><i class="fas fa-exclamation-circle"></i> Min 3 chars</div></div>
+            <div class="fg"><label class="fl"><i class="fas fa-envelope"></i> Email <span class="req">*</span></label><div class="input-wrap"><input type="email" class="fi" id="email" placeholder="you@email.com" autocomplete="email"><i class="fas fa-envelope ii"></i></div><div class="ferr" id="emailErr"><i class="fas fa-exclamation-circle"></i> Valid email</div></div>
+            <div class="fg"><label class="fl"><i class="fas fa-phone"></i> Phone <span class="req">*</span></label><div class="input-wrap"><input type="tel" class="fi" id="phone" placeholder="08012345678" autocomplete="tel"><i class="fas fa-phone ii"></i></div><div class="ferr" id="phoneErr"><i class="fas fa-exclamation-circle"></i> Valid phone</div></div>
+            <div class="fr"><div class="fg"><label class="fl"><i class="fas fa-birthday-cake"></i> Age <span class="req">*</span></label><div class="input-wrap"><input type="number" class="fi" id="age" placeholder="16" min="10" max="60"><i class="fas fa-birthday-cake ii"></i></div><div class="ferr" id="ageErr"><i class="fas fa-exclamation-circle"></i> 10-60</div></div><div class="fg"><label class="fl"><i class="fas fa-map-marker-alt"></i> State <span class="opt">(Optional)</span></label><div class="input-wrap"><select class="fs" id="state" style="padding-left:34px;"><option value="">Select</option><option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option><option>Anambra</option><option>Bauchi</option><option>Bayelsa</option><option>Benue</option><option>Borno</option><option>Cross River</option><option>Delta</option><option>Ebonyi</option><option>Edo</option><option>Ekiti</option><option>Enugu</option><option>FCT</option><option>Gombe</option><option>Imo</option><option>Jigawa</option><option>Kaduna</option><option>Kano</option><option>Katsina</option><option>Kebbi</option><option>Kogi</option><option>Kwara</option><option>Lagos</option><option>Nasarawa</option><option>Niger</option><option>Ogun</option><option>Ondo</option><option>Osun</option><option>Oyo</option><option>Plateau</option><option>Rivers</option><option>Sokoto</option><option>Taraba</option><option>Yobe</option><option>Zamfara</option></select><i class="fas fa-map-marker-alt ii"></i></div></div></div>
+            <div class="fg"><label class="fl"><i class="fas fa-lock"></i> Password <span class="req">*</span></label><div class="input-wrap"><input type="password" class="fi" id="password" placeholder="Min 6 chars" autocomplete="new-password"><i class="fas fa-lock ii"></i><i class="fas fa-eye eye-btn" id="togglePass"></i></div><div class="strength-bars"><div class="sbar" id="sb0"></div><div class="sbar" id="sb1"></div><div class="sbar" id="sb2"></div><div class="sbar" id="sb3"></div></div><div class="strength-text" id="strengthText"></div><div class="ferr" id="passErr"><i class="fas fa-exclamation-circle"></i> Min 6 chars</div></div>
+            <div class="fg"><label class="fl"><i class="fas fa-lock"></i> Confirm <span class="req">*</span></label><div class="input-wrap"><input type="password" class="fi" id="confirmPass" placeholder="Confirm" autocomplete="new-password"><i class="fas fa-lock ii"></i><i class="fas fa-eye eye-btn" id="toggleConfirm"></i></div><div class="ferr" id="confErr"><i class="fas fa-exclamation-circle"></i> Don't match</div></div>
+            <div class="form-actions"><button class="btn btn-ghost" onclick="prevStep(2)"><i class="fas fa-arrow-left"></i></button><button class="btn btn-primary" onclick="nextStep(2)"><span class="bl">Continue</span> <i class="fas fa-arrow-right"></i></button></div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="form-step" id="step3">
+            <div class="step-title"><i class="fas fa-graduation-cap"></i> Exam Levels</div>
+            <div class="step-desc">Select up to <strong>2</strong> levels.</div>
+            <div class="sel-count">Selected: <span id="levelCount">0</span>/2</div>
+            <div class="level-grid" id="levelGrid">
+                <div class="level-opt" data-level="JAMB" onclick="toggleLevel(this)"><div class="level-check"><i class="fas fa-check"></i></div><i class="fas fa-book level-icon"></i><div class="level-name">JAMB</div></div>
+                <div class="level-opt" data-level="WAEC" onclick="toggleLevel(this)"><div class="level-check"><i class="fas fa-check"></i></div><i class="fas fa-pen-nib level-icon"></i><div class="level-name">WAEC</div></div>
+                <div class="level-opt" data-level="NECO" onclick="toggleLevel(this)"><div class="level-check"><i class="fas fa-check"></i></div><i class="fas fa-file-alt level-icon"></i><div class="level-name">NECO</div></div>
+                <div class="level-opt" data-level="POST-UTME" onclick="toggleLevel(this)"><div class="level-check"><i class="fas fa-check"></i></div><i class="fas fa-university level-icon"></i><div class="level-name">POST-UTME</div></div>
+                <div class="level-opt" data-level="UNIVERSITY EXAMS" onclick="toggleLevel(this)" style="grid-column:span 2;"><div class="level-check"><i class="fas fa-check"></i></div><i class="fas fa-hat-wizard level-icon"></i><div class="level-name">University</div></div>
+            </div>
+            <div class="ferr" id="levelErr"><i class="fas fa-exclamation-circle"></i> Select at least 1</div>
+            <div style="font-size:9px;color:var(--muted);margin-top:3px;"><i class="fas fa-info-circle"></i> Change later in settings</div>
+            <div class="terms-row" onclick="toggleTerms()"><div class="terms-box" id="termsBox"><i class="fas fa-check"></i></div><div class="terms-text">I agree to <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</div></div>
+            <div class="ferr" id="termsErr"><i class="fas fa-exclamation-circle"></i> Must agree</div>
+            <div class="form-actions"><button class="btn btn-ghost" onclick="prevStep(3)"><i class="fas fa-arrow-left"></i></button><button class="btn btn-primary" id="registerBtn" onclick="handleRegistration()"><div class="spin"></div><span class="bl"><i class="fas fa-rocket"></i> Create Account</span></button></div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="form-step" id="step4">
+            <div class="pay-section" id="paySection">
+                <div class="step-title"><i class="fas fa-credit-card"></i> Complete Payment</div>
+                <div class="step-desc">Account created! Pay to activate premium. <strong>You'll use free dashboard until admin verifies.</strong></div>
+                <div class="pending-banner"><div class="pending-icon"><i class="fas fa-clock"></i></div><div><div class="pending-title"><i class="fas fa-exclamation-triangle"></i> Payment Pending</div><div class="pending-desc">Premium activates within <strong>1-24 hours</strong> after admin verifies. Free dashboard until then.</div></div></div>
+                <div class="pay-summary"><div class="pay-plan-name" id="payPlanName">Premium</div><div class="pay-amount" id="payAmount">₦1,500</div></div>
+                <div class="pay-ref-box"><i class="fas fa-hashtag" style="color:var(--primary);"></i><div class="pay-ref-code" id="payRef">OFJ-XXXXXX</div><button class="copy-btn" onclick="copyRef()"><i class="fas fa-copy"></i></button></div>
+                <div id="bankDetails"><div class="bank-row"><div class="bank-lbl"><i class="fas fa-university"></i> Bank</div><div class="bank-val" id="bankName">Loading…</div></div><div class="bank-row"><div class="bank-lbl"><i class="fas fa-hashtag"></i> Acct No.</div><div class="bank-val"><span id="accNum">Loading…</span> <button class="copy-btn" onclick="copyText('accNum')"><i class="fas fa-copy"></i></button></div></div><div class="bank-row"><div class="bank-lbl"><i class="fas fa-user"></i> Acct Name</div><div class="bank-val" id="accName">Loading…</div></div></div>
+                <div class="pay-note"><i class="fas fa-exclamation-triangle"></i><div>Use ref <strong id="refInNote">OFJ-XXXXXX</strong> as description. <strong>Free dashboard until admin verifies.</strong></div></div>
+                <div class="form-actions" style="margin-top:14px;"><button class="btn btn-primary" id="confirmPayBtn" onclick="confirmPayment()" style="flex:2;"><div class="spin"></div><span class="bl"><i class="fas fa-check-circle"></i> I've Paid</span></button></div>
+                <div style="text-align:center;margin-top:8px;"><a href="dashboard.html" style="color:var(--muted);font-size:10px;text-decoration:none;"><i class="fas fa-arrow-right"></i> Skip — use free dashboard</a></div>
+            </div>
+            <div class="success-section" id="successSection"><div class="success-icon green"><i class="fas fa-check-circle"></i></div><h3 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:800;margin-bottom:6px;">Welcome! 🎉</h3><p style="color:var(--t2);font-size:13px;margin-bottom:20px;">Account ready. Start practising!</p><a href="dashboard.html" class="btn btn-primary" style="padding:11px 24px;font-size:12px;"><i class="fas fa-tachometer-alt"></i> Dashboard</a></div>
+            <div class="success-section" id="paySubmittedSection"><div class="success-icon amber"><i class="fas fa-clock"></i></div><h3 style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:800;margin-bottom:6px;">Payment Submitted! ⏳</h3><p style="color:var(--t2);font-size:12px;margin-bottom:6px;line-height:1.5;">Admin will verify within <strong>1-24 hours</strong>.</p><p style="color:var(--secondary);font-size:11px;font-weight:700;margin-bottom:16px;"><i class="fas fa-info-circle"></i> Free dashboard until verified.</p><a href="dashboard.html" class="btn btn-primary" style="padding:11px 24px;font-size:12px;"><i class="fas fa-tachometer-alt"></i> Free Dashboard</a></div>
+        </div>
+    </div></div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script>
+const FC={apiKey: "AIzaSyCQ5LEiCCeBzQNrBNXF2--BE-Cp6p0Q9f0",
+  authDomain: "ofuje-a6c29.firebaseapp.com",
+  projectId: "ofuje-a6c29",
+  storageBucket: "ofuje-a6c29.firebasestorage.app",
+  messagingSenderId: "643585276217",
+  appId: "1:643585276217:web:843900d17d0566a756d0e8"};
+firebase.initializeApp(FC);const db=firebase.firestore(),auth=firebase.auth();
+
+function setTh(t){document.documentElement.setAttribute('data-theme',t);localStorage.setItem('ofuje-theme',t);document.getElementById('themeToggle').querySelector('i').className=t==='dark'?'fas fa-sun':'fas fa-moon';}
+setTh(localStorage.getItem('ofuje-theme')||'light');
+document.getElementById('themeToggle').addEventListener('click',()=>setTh(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'));
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('hidden'),700));
+
+function toast(t,m='',tp='info'){if(['success','error','info','warn'].includes(m)){tp=m;m='';}const ic={success:'fa-check-circle',error:'fa-times-circle',info:'fa-info-circle',warn:'fa-exclamation-triangle'};const e=document.createElement('div');e.className=`toast toast-${tp}`;e.innerHTML=`<div class="ti"><i class="fas ${ic[tp]}"></i></div><div><div class="tt">${t}</div>${m?`<div class="tm">${m}</div>`:''}</div>`;document.getElementById('toastStack').appendChild(e);setTimeout(()=>{e.style.transition='all .4s';e.style.opacity='0';e.style.transform='translateX(60px)';setTimeout(()=>e.remove(),400);},4500);}
+
+let curStep=1,selectedPlan=null,selectedLevels=[],termsAccepted=false;
+const urlPlan=new URLSearchParams(location.search).get('plan');
+if(urlPlan){const card=document.querySelector(`.plan-card[data-plan="${urlPlan}"]`);if(card)selectPlan(card);}
+
+function selectPlan(card){document.querySelectorAll('.plan-card').forEach(c=>c.classList.remove('selected'));card.classList.add('selected');selectedPlan=card.dataset.plan;document.getElementById('planErr').classList.remove('show');}
+function toggleLevel(opt){const l=opt.dataset.level;if(opt.classList.contains('selected')){opt.classList.remove('selected');selectedLevels=selectedLevels.filter(x=>x!==l);}else{if(selectedLevels.length>=2){toast('Max 2','warn');return;}opt.classList.add('selected');selectedLevels.push(l);}document.getElementById('levelCount').textContent=selectedLevels.length;document.getElementById('levelErr').classList.remove('show');document.querySelectorAll('.level-opt').forEach(o=>{if(!o.classList.contains('selected')&&selectedLevels.length>=2)o.classList.add('disabled');else o.classList.remove('disabled');});}
+function toggleTerms(){termsAccepted=!termsAccepted;document.getElementById('termsBox').classList.toggle('checked',termsAccepted);document.getElementById('termsErr').classList.remove('show');}
+
+document.getElementById('togglePass').addEventListener('click',function(){const i=document.getElementById('password');if(i.type==='password'){i.type='text';this.className='fas fa-eye-slash eye-btn';}else{i.type='password';this.className='fas fa-eye eye-btn';}});
+document.getElementById('toggleConfirm').addEventListener('click',function(){const i=document.getElementById('confirmPass');if(i.type==='password'){i.type='text';this.className='fas fa-eye-slash eye-btn';}else{i.type='password';this.className='fas fa-eye eye-btn';}});
+document.getElementById('password').addEventListener('input',function(){const v=this.value;let s=0;if(v.length>=6)s++;if(v.length>=8)s++;if(/[A-Z]/.test(v)&&/[a-z]/.test(v))s++;if(/[0-9]/.test(v)&&/[^a-zA-Z0-9]/.test(v))s++;const cls=s<=1?'w':s<=2?'m':'s';['sb0','sb1','sb2','sb3'].forEach((id,i)=>{document.getElementById(id).className='sbar'+(i<s?' '+cls:'');});const txt=document.getElementById('strengthText');if(!v){txt.textContent='';txt.style.color='';}else{txt.textContent=s<=1?'Weak':s<=2?'Medium':'Strong';txt.style.color=s<=1?'var(--danger)':s<=2?'var(--secondary)':'var(--accent)';}});
+
+function updateStepUI(){document.querySelectorAll('.form-step').forEach(s=>s.classList.remove('active'));document.getElementById(`step${curStep}`).classList.add('active');document.querySelectorAll('.step-dot').forEach((d,i)=>{d.classList.remove('active','done');if(i+1===curStep)d.classList.add('active');else if(i+1<curStep)d.classList.add('done');});document.querySelectorAll('.step-line').forEach((l,i)=>{l.classList.toggle('done',i+1<curStep);});}
+function nextStep(from){if(from===1&&!selectedPlan){document.getElementById('planErr').classList.add('show');return;}if(from===2&&!validateStep2())return;curStep=from+1;updateStepUI();window.scrollTo(0,0);}
+function prevStep(to){curStep=to-1;updateStepUI();window.scrollTo(0,0);}
+
+function validateStep2(){let ok=true;const name=document.getElementById('fullName').value.trim(),email=document.getElementById('email').value.trim(),phone=document.getElementById('phone').value.trim(),age=document.getElementById('age').value,pass=document.getElementById('password').value,conf=document.getElementById('confirmPass').value;
+['nameErr','emailErr','phoneErr','ageErr','passErr','confErr'].forEach(id=>document.getElementById(id).classList.remove('show'));
+if(!name||name.length<3){document.getElementById('nameErr').classList.add('show');ok=false;}if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){document.getElementById('emailErr').classList.add('show');ok=false;}if(!phone||phone.length<10){document.getElementById('phoneErr').classList.add('show');ok=false;}if(!age||age<10||age>60){document.getElementById('ageErr').classList.add('show');ok=false;}if(!pass||pass.length<6){document.getElementById('passErr').classList.add('show');ok=false;}if(pass!==conf){document.getElementById('confErr').classList.add('show');ok=false;}return ok;}
+
+async function handleRegistration(){
+    if(!selectedLevels.length){document.getElementById('levelErr').classList.add('show');return;}
+    if(!termsAccepted){document.getElementById('termsErr').classList.add('show');return;}
+    const btn=document.getElementById('registerBtn');btn.classList.add('loading');btn.disabled=true;
+    const name=document.getElementById('fullName').value.trim(),email=document.getElementById('email').value.trim(),phone=document.getElementById('phone').value.trim(),age=parseInt(document.getElementById('age').value),state=document.getElementById('state').value,password=document.getElementById('password').value;
+    try{
+        const cred=await auth.createUserWithEmailAndPassword(email,password);const user=cred.user;await user.updateProfile({displayName:name});
+        const isPaid=selectedPlan!=='free';const payRef=isPaid?'OFJ-'+Math.random().toString(36).substr(2,6).toUpperCase():'';const planAmount=selectedPlan==='premium'?1500:selectedPlan==='premiumplus'?3000:0;
+
+        /* ★ KEY: Paid users start PENDING until admin accepts ★ */
+        const userData={uid:user.uid,fullName:name,email,phone,age,state:state||'',profilePhoto:'',
+            selectedPlan,
+            planStatus:isPaid?'pending':'active',
+            planAmount,paymentRef:payRef,paymentDate:null,
+            paymentVerified:!isPaid,
+            paymentConfirmedByUser:false,
+            educationLevels:selectedLevels,
+            xp:0,level:'Student',streak:0,longestStreak:0,lastActiveDate:null,
+            streakFreezes:selectedPlan==='premiumplus'?3:0,
+            totalTestsTaken:0,totalQuestionsAnswered:0,totalCorrectAnswers:0,
+            badges:[],achievements:[],questionsUsed:0,questionsResetTime:null,
+            adsWatched:0,adResetTime:null,
+            createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+            updatedAt:firebase.firestore.FieldValue.serverTimestamp(),role:'user'};
+        await db.collection('users').doc(user.uid).set(userData);
+
+        if(isPaid){await db.collection('payments').add({userId:user.uid,userName:name,userEmail:email,userPhone:phone,plan:selectedPlan,amount:planAmount,reference:payRef,status:'pending',method:'bank_transfer',confirmedByUser:false,verifiedByAdmin:false,adminNote:'',createdAt:firebase.firestore.FieldValue.serverTimestamp()});}
+        await user.sendEmailVerification().catch(()=>{});
+        toast('Account created! 🎉','success');
+        curStep=4;updateStepUI();
+
+        if(isPaid){
+            document.getElementById('paySection').classList.add('active');
+            const pn={premium:'Premium',premiumplus:'Premium++'};const pa={premium:'₦1,500',premiumplus:'₦3,000'};
+            document.getElementById('payPlanName').textContent=pn[selectedPlan];document.getElementById('payAmount').textContent=pa[selectedPlan];
+            document.getElementById('payRef').textContent=payRef;document.getElementById('refInNote').textContent=payRef;
+            loadBankDetails();
+        }else{document.getElementById('successSection').classList.add('active');}
+    }catch(e){const msgs={'auth/email-already-in-use':'Email registered. Login instead.','auth/weak-password':'Password too weak.','auth/invalid-email':'Invalid email.'};toast(msgs[e.code]||'Failed','error');}
+    finally{btn.classList.remove('loading');btn.disabled=false;}}
+
+async function loadBankDetails(){try{const s=await db.collection('settings').doc('payment').get();if(s.exists){const d=s.data();document.getElementById('bankName').textContent=d.bankName||'Contact admin';document.getElementById('accNum').textContent=d.accountNumber||'Contact admin';document.getElementById('accName').textContent=d.accountName||'Contact admin';}}catch(e){}}
+function copyRef(){navigator.clipboard.writeText(document.getElementById('payRef').textContent).then(()=>toast('Copied!','success')).catch(()=>{});}
+function copyText(id){navigator.clipboard.writeText(document.getElementById(id).textContent).then(()=>toast('Copied!','success')).catch(()=>{});}
+
+async function confirmPayment(){
+    const btn=document.getElementById('confirmPayBtn');btn.classList.add('loading');btn.disabled=true;
+    try{const user=auth.currentUser;if(!user)throw new Error('Not auth');
+    const paySnap=await db.collection('payments').where('userId','==',user.uid).where('status','==','pending').limit(1).get();
+    if(!paySnap.empty){await paySnap.docs[0].ref.update({confirmedByUser:true,userConfirmedAt:firebase.firestore.FieldValue.serverTimestamp()});}
+    await db.collection('users').doc(user.uid).update({paymentConfirmedByUser:true,paymentDate:firebase.firestore.FieldValue.serverTimestamp()});
+    // Notify admin
+    const adminSnap=await db.collection('users').where('role','==','admin').limit(1).get();
+    if(!adminSnap.empty){await db.collection('notifications').add({userId:adminSnap.docs[0].id,type:'payment',title:'💰 Payment to Verify!',message:`${document.getElementById('fullName').value.trim()} confirmed ${selectedPlan} payment. Ref: ${document.getElementById('payRef').textContent}`,read:false,createdAt:firebase.firestore.FieldValue.serverTimestamp()});}
+    document.getElementById('paySection').classList.remove('active');
+    document.getElementById('paySubmittedSection').classList.add('active');
+    toast('Payment submitted! ⏳','success');
+    }catch(e){toast('Error','error');}finally{btn.classList.remove('loading');btn.disabled=false;}}
+
+auth.onAuthStateChanged(user=>{if(user&&curStep<4){/* allow flow */}});
+</script>
+</body>
+</html>
